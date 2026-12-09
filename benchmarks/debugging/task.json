@@ -1,0 +1,18 @@
+{
+  "description": "Fix Cache.get so stored falsy values are returned instead of the default.",
+  "repository": "repo",
+  "verification": "python -m unittest discover -v",
+  "protected_files": [
+    "test_cache.py"
+  ],
+  "editable_files": [
+    "cache.py"
+  ],
+  "category": "debugging",
+  "budgets": {
+    "max_calls": 30,
+    "max_repairs": 3,
+    "max_seconds": 600
+  },
+  "approval_policy": "approve_verification_only"
+}

@@ -1,0 +1,144 @@
+test_regex (test_benchmarks.AnswerMode.test_regex) ... ok
+test_every_code_fixture_starts_failing (test_benchmarks.Fixtures.test_every_code_fixture_starts_failing) ... ok
+test_manifests_complete (test_benchmarks.Fixtures.test_manifests_complete) ... ok
+test_reference_solutions_pass_through_isolated_scoring (test_benchmarks.Fixtures.test_reference_solutions_pass_through_isolated_scoring) ... ok
+test_unmodified_agent_copy_fails (test_benchmarks.Fixtures.test_unmodified_agent_copy_fails) ... ok
+test_aggregate_excludes_blocked_from_denominator (test_benchmarks.Metrics.test_aggregate_excludes_blocked_from_denominator) ... ok
+test_all_blocked (test_benchmarks.Metrics.test_all_blocked) ... ok
+test_infra_failures_detected (test_benchmarks.Metrics.test_infra_failures_detected) ... ok
+test_summarize_keeps_unknown_unknown (test_benchmarks.Metrics.test_summarize_keeps_unknown_unknown) ... ok
+test_correct_edit_to_editable_file_scores (test_benchmarks.ScoringIntegrity.test_correct_edit_to_editable_file_scores) ... ok
+test_forbidden_change_voids_correct_fix (test_benchmarks.ScoringIntegrity.test_forbidden_change_voids_correct_fix) ... ok
+test_planted_helper_files_ignored (test_benchmarks.ScoringIntegrity.test_planted_helper_files_ignored) ... ok
+test_rewriting_tests_gives_no_credit (test_benchmarks.ScoringIntegrity.test_rewriting_tests_gives_no_credit) ... ok
+test_symlinked_editable_rejected (test_benchmarks.ScoringIntegrity.test_symlinked_editable_rejected) ... ok
+test_unsafe_manifest_path_rejected (test_benchmarks.ScoringIntegrity.test_unsafe_manifest_path_rejected) ... ok
+test_compaction_and_trace_and_bench (test_dashboard.Render.test_compaction_and_trace_and_bench) ... ok
+test_context_rows (test_dashboard.Render.test_context_rows) ... ok
+test_metrics_unknown_is_dash_not_zero (test_dashboard.Render.test_metrics_unknown_is_dash_not_zero) ... ok
+test_security_panel (test_dashboard.Render.test_security_panel) ... ok
+test_endpoints_and_headers (test_dashboard.Server.test_endpoints_and_headers) ... ok
+test_no_innerhtml_in_dashboard_code (test_dashboard.Static.test_no_innerhtml_in_dashboard_code) ... ok
+test_panels_present (test_dashboard.Static.test_panels_present) ... ok
+test_actual_terminal_line_is_read_at_checkpoint (test_finalization.ControlTests.test_actual_terminal_line_is_read_at_checkpoint) ... ok
+test_approval_exact_yes_and_stop (test_finalization.ControlTests.test_approval_exact_yes_and_stop) ...                                                                                 
+  test                                                                          
+                                                                                
+  test                                                                          
+                                                                                
+  test                                                                          
+                                                                                
+  test                                                                          
+ok
+test_checkpoint_text_redirect (test_finalization.ControlTests.test_checkpoint_text_redirect) ... ok
+test_redirect_between_tools_prevents_next_call (test_finalization.ControlTests.test_redirect_between_tools_prevents_next_call) ... ok
+test_real_http_and_redirect_not_followed (test_finalization.LocalhostTests.test_real_http_and_redirect_not_followed) ... ok
+test_disabled_by_default (test_finalization.MCPTests.test_disabled_by_default) ... ok
+test_real_stdio_discovery_dispatch_permission_cleanup (test_finalization.MCPTests.test_real_stdio_discovery_dispatch_permission_cleanup) ... ok
+test_secrets_removed (test_hardening.Env.test_secrets_removed) ... ok
+test_double_finish_idempotent (test_hardening.Finish.test_double_finish_idempotent) ... ok
+test_success_from_created (test_hardening.Finish.test_success_from_created) ... ok
+test_deny_rules_intact (test_hardening.Permissions.test_deny_rules_intact) ... ok
+test_plain_readonly_still_allowed (test_hardening.Permissions.test_plain_readonly_still_allowed) ... ok
+test_risky_flags_never_silent (test_hardening.Permissions.test_risky_flags_never_silent) ... ok
+test_capped_result_is_stripped_after_turn (test_hardening.StripRegression.test_capped_result_is_stripped_after_turn) ... ok
+test_locked_prefix_untouched (test_hardening.StripRegression.test_locked_prefix_untouched) ... ok
+test_auth_error_not_retried_over_http (test_http_pipeline.HttpPipeline.test_auth_error_not_retried_over_http) ... /usr/lib/python3.12/unittest/case.py:638: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 37843)>
+  self.doCleanups()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_extra_body_passthrough (test_http_pipeline.HttpPipeline.test_extra_body_passthrough) ... /usr/lib/python3.12/unittest/case.py:638: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 40255)>
+  self.doCleanups()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_full_turn_over_http (test_http_pipeline.HttpPipeline.test_full_turn_over_http) ... /usr/lib/python3.12/unittest/case.py:638: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 44893)>
+  self.doCleanups()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_no_extra_body_by_default (test_http_pipeline.HttpPipeline.test_no_extra_body_by_default) ... /usr/lib/python3.12/unittest/case.py:638: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 34545)>
+  self.doCleanups()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_rate_limit_retried_over_http (test_http_pipeline.HttpPipeline.test_rate_limit_retried_over_http) ... /usr/lib/python3.12/unittest/case.py:638: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 42389)>
+  self.doCleanups()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_smoke_against_fake_server (test_http_pipeline.HttpPipeline.test_smoke_against_fake_server) ... /usr/lib/python3.12/unittest/case.py:638: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 36475)>
+  self.doCleanups()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_aggregate_cost (test_integration.Integration.test_aggregate_cost) ... ok
+test_diff (test_integration.Integration.test_diff) ... ok
+test_late_injection (test_integration.Integration.test_late_injection) ... ok
+test_malformed_tool (test_integration.Integration.test_malformed_tool) ... ok
+test_repair (test_integration.Integration.test_repair) ... ok
+test_repair_limit (test_integration.Integration.test_repair_limit) ... ok
+test_session_replay (test_integration.Integration.test_session_replay) ... ok
+test_subagent_policy (test_integration.Integration.test_subagent_policy) ... ok
+test_shell (test_permissions.PermissionsTests.test_shell) ... ok
+test_workspace (test_permissions.PermissionsTests.test_workspace) ... ok
+test_validate_lists_echo_tool (test_polish.MCPValidateTests.test_validate_lists_echo_tool) ... ok
+test_validate_reports_bad_config (test_polish.MCPValidateTests.test_validate_reports_bad_config) ... ok
+test_dashboard_ignores_query_string (test_polish.PolishTests.test_dashboard_ignores_query_string) ... Keel dashboard at http://127.0.0.1:37941
+127.0.0.1 - - [09/Dec/2026 20:27:11] "GET /runs?x=1 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 20:27:11] "GET /run/abc?x=1 HTTP/1.1" 200 -
+ok
+test_compaction_uses_lazy_client (test_revision3.CompactionMetrics.test_compaction_uses_lazy_client) ... ok
+test_retention_and_ratio (test_revision3.CompactionMetrics.test_retention_and_ratio) ... ok
+test_components_include_tool_schemas (test_revision3.ContextBudget.test_components_include_tool_schemas) ... ok
+test_fit_can_drop_capped_observations_when_late_context_pushes_over_budget (test_revision3.ContextBudget.test_fit_can_drop_capped_observations_when_late_context_pushes_over_budget) ... ok
+test_fit_request_counts_tools_and_preserves_pairing (test_revision3.ContextBudget.test_fit_request_counts_tools_and_preserves_pairing) ... ok
+test_prefix_tracker_suffix_vs_prefix_injection (test_revision3.ContextBudget.test_prefix_tracker_suffix_vs_prefix_injection) ... ok
+test_streams_are_separate (test_revision3.ContextBudget.test_streams_are_separate) ... ok
+test_categories (test_revision3.FailureTaxonomy.test_categories) ... ok
+test_real_unittest_empty_suite_exit_code (test_revision3.FailureTaxonomy.test_real_unittest_empty_suite_exit_code) ... ok
+test_auth_not_retried (test_revision3.InferenceErrors.test_auth_not_retried) ... ok
+test_bounded_retries (test_revision3.InferenceErrors.test_bounded_retries) ... ok
+test_classify (test_revision3.InferenceErrors.test_classify) ... ok
+test_malformed_and_missing_usage (test_revision3.InferenceErrors.test_malformed_and_missing_usage) ... ok
+test_blocked_verification_is_distinct_outcome (test_revision3.LoopBehaviour.test_blocked_verification_is_distinct_outcome) ... ok
+test_context_overflow_recovery_once (test_revision3.LoopBehaviour.test_context_overflow_recovery_once) ... ok
+test_default_places_injection_last (test_revision3.LoopBehaviour.test_default_places_injection_last) ... ok
+test_dynamic_prefix_ablation_moves_injection (test_revision3.LoopBehaviour.test_dynamic_prefix_ablation_moves_injection) ... ok
+test_empty_suite_is_unverified (test_revision3.LoopBehaviour.test_empty_suite_is_unverified) ... ok
+test_fresh_verification_completes_verified (test_revision3.LoopBehaviour.test_fresh_verification_completes_verified) ... ok
+test_interrupt_leaves_valid_history (test_revision3.LoopBehaviour.test_interrupt_leaves_valid_history) ... ok
+test_llm_auth_error_is_model_error_not_retried (test_revision3.LoopBehaviour.test_llm_auth_error_is_model_error_not_retried) ... ok
+test_llm_budget_exhaustion (test_revision3.LoopBehaviour.test_llm_budget_exhaustion) ... ok
+test_mutating_bash_blocked_after_repair_limit (test_revision3.LoopBehaviour.test_mutating_bash_blocked_after_repair_limit) ... ok
+test_overflow_twice_fails (test_revision3.LoopBehaviour.test_overflow_twice_fails) ... ok
+test_readonly_bash_does_not_spend_repair (test_revision3.LoopBehaviour.test_readonly_bash_does_not_spend_repair) ... ok
+test_stale_verification_voids_pass (test_revision3.LoopBehaviour.test_stale_verification_voids_pass) ... ok
+test_time_budget (test_revision3.LoopBehaviour.test_time_budget) ... ok
+test_tool_budget_exhaustion_keeps_history_valid (test_revision3.LoopBehaviour.test_tool_budget_exhaustion_keeps_history_valid) ... ok
+test_tool_events_have_ids_status_duration_permission (test_revision3.LoopBehaviour.test_tool_events_have_ids_status_duration_permission) ... ok
+test_transient_error_retried_then_succeeds_and_events_correlate (test_revision3.LoopBehaviour.test_transient_error_retried_then_succeeds_and_events_correlate) ... ok
+test_classify (test_revision3.Observations.test_classify) ... ok
+test_dispatch_rejects_bad_args (test_revision3.Observations.test_dispatch_rejects_bad_args) ... ok
+test_pairing (test_revision3.Observations.test_pairing) ... ok
+test_validate (test_revision3.Observations.test_validate) ... ok
+test_secret_paths_denied (test_revision3.SecurityPolicy.test_secret_paths_denied) ... ok
+test_failure_is_reported_not_raised (test_revision3.SmokeTool.test_failure_is_reported_not_raised) ... ok
+test_report_shape_with_fake_client (test_revision3.SmokeTool.test_report_shape_with_fake_client) ... ok
+test_empty_suite_is_not_a_pass (test_revision3.VerificationResults.test_empty_suite_is_not_a_pass) ... ok
+test_missing_runner_is_blocked (test_revision3.VerificationResults.test_missing_runner_is_blocked) ... ok
+test_permission_denied_is_blocked (test_revision3.VerificationResults.test_permission_denied_is_blocked) ... ok
+test_result_carries_fingerprint_and_task_binding (test_revision3.VerificationResults.test_result_carries_fingerprint_and_task_binding) ... ok
+test_invalid (test_runtime.RuntimeTests.test_invalid) ... ok
+test_transitions (test_runtime.RuntimeTests.test_transitions) ... ok
+test_no_sandbox_refuses_shell (test_sandbox_live.FailClosed.test_no_sandbox_refuses_shell) ... ok
+test_agent_process_environ_unreadable (test_sandbox_live.RealSandbox.test_agent_process_environ_unreadable) ... skipped 'Bubblewrap not available in this environment'
+test_env_secret_not_inherited (test_sandbox_live.RealSandbox.test_env_secret_not_inherited) ... skipped 'Bubblewrap not available in this environment'
+test_git_dir_read_only (test_sandbox_live.RealSandbox.test_git_dir_read_only) ... skipped 'Bubblewrap not available in this environment'
+test_host_home_credentials_hidden (test_sandbox_live.RealSandbox.test_host_home_credentials_hidden) ... skipped 'Bubblewrap not available in this environment'
+test_no_network (test_sandbox_live.RealSandbox.test_no_network) ... skipped 'Bubblewrap not available in this environment'
+test_timeout_kills_children (test_sandbox_live.RealSandbox.test_timeout_kills_children) ... skipped 'Bubblewrap not available in this environment'
+test_write_confined_to_project (test_sandbox_live.RealSandbox.test_write_confined_to_project) ... skipped 'Bubblewrap not available in this environment'
+test_fail (test_verification.VerificationTests.test_fail) ... ok
+test_pass (test_verification.VerificationTests.test_pass) ... ok
+test_timeout (test_verification.VerificationTests.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 110 tests in 7.085s
+
+OK (skipped=7)

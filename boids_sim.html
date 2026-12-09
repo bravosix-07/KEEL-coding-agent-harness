@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boids Simulation</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font: 14px/1.5 system-ui, -apple-system, sans-serif;
+    background: #0d1117;
+    color: #c9d1d9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 8px; color: #f0f6fc; }
+  #container {
+    position: relative;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #161b22;
+    box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  }
+  canvas {
+    display: block;
+    width: 900px;
+    height: 600px;
+    cursor: crosshair;
+  }
+  #overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    pointer-events: none;
+    font-size: 13px;
+    color: #8b949e;
+  }
+  #controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    margin-top: 16px;
+    padding: 16px 24px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    max-width: 900px;
+    width: 100%;
+  }
+  .ctrl-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 130px;
+    flex: 1;
+  }
+  .ctrl-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #8b949e;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ctrl-group label span { color: #f0f6fc; }
+  .ctrl-group input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: #30363d;
+    outline: none;
+    cursor: pointer;
+  }
+  .ctrl-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #58a6ff;
+    border: 2px solid #0d1117;
+    cursor: pointer;
+  }
+  .ctrl-group input[type="range"]::-moz-range-thumb {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #58a6ff;
+    border: 2px solid #0d1117;
+    cursor: pointer;
+  }
+  .btn {
+    padding: 6px 16px;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    background: #21262d;
+    color: #c9d1d9;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background .15s;
+    align-self: flex-end;
+    margin-bottom: 2px;
+  }
+  .btn:hover { background: #30363d; }
+  .btn-primary { background: #238636; border-color: #2ea043; }
+  .btn-primary:hover { background: #2ea043; }
+  #stats {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #8b949e;
+  }
+  #stats span { color: #f0f6fc; }
+  #error-msg {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 16px;
+    background: #3d1212;
+    border: 1px solid #da3633;
+    border-radius: 6px;
+    color: #f85149;
+    font-size: 13px;
+    max-width: 900px;
+    width: 100%;
+  }
+  @media (max-width: 940px) {
+    canvas { width: 100%; height: auto; aspect-ratio: 3/2; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🦅 Boids Simulation</h1>
+
+<div id="container">
+  <canvas id="canvas" width="900" height="600"></canvas>
+  <div id="overlay">Click to add · Drag to scatter</div>
+</div>
+
+<div id="controls">
+  <div class="ctrl-group">
+    <label>Separation <span id="sep-val">1.5</span></label>
+    <input type="range" id="separation" min="0" max="4" step="0.1" value="1.5">
+  </div>
+  <div class="ctrl-group">
+    <label>Alignment <span id="ali-val">1.0</span></label>
+    <input type="range" id="alignment" min="0" max="4" step="0.1" value="1.0">
+  </div>
+  <div class="ctrl-group">
+    <label>Cohesion <span id="coh-val">1.0</span></label>
+    <input type="range" id="cohesion" min="0" max="4" step="0.1" value="1.0">
+  </div>
+  <div class="ctrl-group">
+    <label>Max Speed <span id="spd-val">4.0</span></label>
+    <input type="range" id="maxspeed" min="1" max="10" step="0.5" value="4">
+  </div>
+  <div class="ctrl-group">
+    <label>Neighbor Radius <span id="rad-val">60</span></label>
+    <input type="range" id="radius" min="10" max="150" step="5" value="60">
+  </div>
+  <div class="ctrl-group" style="flex-direction:row; gap:8px; align-items:flex-end; min-width:200px;">
+    <button class="btn btn-primary" id="add-btn">+ Add 10</button>
+    <button class="btn" id="reset-btn">↺ Reset</button>
+  </div>
+</div>
+
+<div id="stats">Boids: <span id="boid-count">50</span> &nbsp;·&nbsp; FPS: <span id="fps-display">0</span></div>
+<div id="error-msg"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  // ---- Canvas setup ------------------------------------------------------
+  var canvas = document.getElementById('canvas');
+  var ctx = canvas && canvas.getContext('2d');
+
+  if (!canvas || !ctx) {
+    var errDiv = document.getElementById('error-msg');
+    if (errDiv) {
+      errDiv.style.display = 'block';
+      errDiv.textContent = 'ERROR: Canvas not available. Your browser may not support HTML5 Canvas.';
+    }
+    return;
+  }
+
+  var W = 900, H = 600;
+
+  // ---- Error display helper ----------------------------------------------
+  function showError(msg) {
+    var errDiv = document.getElementById('error-msg');
+    if (errDiv) {
+      errDiv.style.display = 'block';
+      errDiv.textContent = 'ERROR: ' + msg;
+    }
+    // Also draw on canvas
+    ctx.fillStyle = '#f85149';
+    ctx.font = '16px system-ui, sans-serif';
+    ctx.fillText('⚠ ' + msg, 20, 40);
+  }
+
+  // ---- Boid state --------------------------------------------------------
+  var boids = [];
+  var BOID_COUNT = 50;
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function createBoid(x, y) {
+    var angle = rand(0, Math.PI * 2);
+    var speed = rand(1.5, 3.5);
+    return {
+      x: x != null ? x : rand(50, W - 50),
+      y: y != null ? y : rand(50, H - 50),
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+    };
+  }
+
+  function initBoids(n) {
+    boids = [];
+    for (var i = 0; i < n; i++) boids.push(createBoid());
+  }
+
+  initBoids(BOID_COUNT);
+
+  // ---- Parameters --------------------------------------------------------
+  var params = {
+    separation: 1.5,
+    alignment:  1.0,
+    cohesion:   1.0,
+    maxSpeed:   4.0,
+    neighborRadius: 60,
+  };
+
+  // ---- Boid logic (classic Craig Reynolds) ------------------------------
+  function distance(a, b) {
+    var dx = a.x - b.x, dy = a.y - b.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function steer(boid, allBoids) {
+    var sepX = 0, sepY = 0, sepCount = 0;
+    var aliX = 0, aliY = 0, aliCount = 0;
+    var cohX = 0, cohY = 0, cohCount = 0;
+    var r = params.neighborRadius;
+
+    for (var i = 0; i < allBoids.length; i++) {
+      var other = allBoids[i];
+      if (other === boid) continue;
+      var d = distance(boid, other);
+      if (d > r || d === 0) continue;
+
+      // Separation: steer away from close neighbours (weighted by 1/d)
+      var inv = 1 / d;
+      sepX += (boid.x - other.x) * inv;
+      sepY += (boid.y - other.y) * inv;
+      sepCount++;
+
+      // Alignment: sum velocities of neighbours
+      aliX += other.vx;
+      aliY += other.vy;
+      aliCount++;
+
+      // Cohesion: sum positions of neighbours
+      cohX += other.x;
+      cohY += other.y;
+      cohCount++;
+    }
+
+    var ax = 0, ay = 0;
+
+    if (sepCount > 0) {
+      ax += (sepX / sepCount) * params.separation;
+      ay += (sepY / sepCount) * params.separation;
+    }
+    if (aliCount > 0) {
+      ax += (aliX / aliCount) * params.alignment;
+      ay += (aliY / aliCount) * params.alignment;
+    }
+    if (cohCount > 0) {
+      ax += ((cohX / cohCount - boid.x)) * params.cohesion;
+      ay += ((cohY / cohCount - boid.y)) * params.cohesion;
+    }
+
+    return { x: ax, y: ay };
+  }
+
+  function updateBoids() {
+    // Compute forces for all boids (using current positions)
+    var forces = [];
+    for (var i = 0; i < boids.length; i++) {
+      forces.push(steer(boids[i], boids));
+    }
+
+    // Apply forces
+    for (var i = 0; i < boids.length; i++) {
+      var b = boids[i];
+      var f = forces[i];
+      b.vx += f.x;
+      b.vy += f.y;
+
+      // Limit speed
+      var spd = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+      var max = params.maxSpeed;
+      if (spd > max) {
+        b.vx = (b.vx / spd) * max;
+        b.vy = (b.vy / spd) * max;
+      }
+      // Enforce minimum speed so boids never freeze
+      if (spd < 0.3 && spd > 0) {
+        b.vx = (b.vx / spd) * 0.3;
+        b.vy = (b.vy / spd) * 0.3;
+      }
+
+      // Move
+      b.x += b.vx;
+      b.y += b.vy;
+
+      // Wrap around edges
+      if (b.x < 0) b.x += W;
+      if (b.x > W) b.x -= W;
+      if (b.y < 0) b.y += H;
+      if (b.y > H) b.y -= H;
+    }
+  }
+
+  // ---- Rendering --------------------------------------------------------
+  function draw() {
+    try {
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw faint grid
+      ctx.strokeStyle = '#1c2333';
+      ctx.lineWidth = 1;
+      for (var x = 0; x <= W; x += 60) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (var y = 0; y <= H; y += 60) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // Draw boids
+      for (var i = 0; i < boids.length; i++) {
+        var b = boids[i];
+        var spd = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+        if (spd < 0.01) continue;
+        var angle = Math.atan2(b.vy, b.vx);
+        var size = 7;
+
+        // Colour: speed-mapped from blue (slow) to orange (fast)
+        var t = Math.min(spd / params.maxSpeed, 1);
+        var r = Math.round(30 + t * 200);
+        var g = Math.round(100 + t * 100);
+        var bl = Math.round(200 - t * 120);
+        ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + bl + ')';
+
+        // Draw triangle pointing in direction of travel
+        var tipX = b.x + Math.cos(angle) * size * 1.5;
+        var tipY = b.y + Math.sin(angle) * size * 1.5;
+        var leftX = b.x + Math.cos(angle + 2.3) * size;
+        var leftY = b.y + Math.sin(angle + 2.3) * size;
+        var rightX = b.x + Math.cos(angle - 2.3) * size;
+        var rightY = b.y + Math.sin(angle - 2.3) * size;
+
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(leftX, leftY);
+        ctx.lineTo(rightX, rightY);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } catch (e) {
+      showError('Render error: ' + e.message);
+    }
+  }
+
+  // ---- Game loop --------------------------------------------------------
+  var fpsFrames = 0;
+  var fpsTime = 0;
+  var fpsDisplay = document.getElementById('fps-display');
+
+  function loop(time) {
+    try {
+      updateBoids();
+      draw();
+    } catch (e) {
+      showError('Loop error: ' + e.message);
+    }
+
+    // FPS counter
+    fpsFrames++;
+    if (time - fpsTime >= 1000) {
+      if (fpsDisplay) fpsDisplay.textContent = fpsFrames;
+      fpsFrames = 0;
+      fpsTime = time;
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  // Start the animation
+  requestAnimationFrame(loop);
+
+  // ---- UI controls ------------------------------------------------------
+  function setupSlider(id, paramKey, displayId) {
+    var slider = document.getElementById(id);
+    var display = document.getElementById(displayId);
+    if (!slider || !display) return;
+    slider.addEventListener('input', function() {
+      var val = parseFloat(slider.value);
+      params[paramKey] = val;
+      display.textContent = val;
+    });
+  }
+
+  setupSlider('separation', 'separation', 'sep-val');
+  setupSlider('alignment', 'alignment', 'ali-val');
+  setupSlider('cohesion', 'cohesion', 'coh-val');
+  setupSlider('maxspeed', 'maxSpeed', 'spd-val');
+  setupSlider('radius', 'neighborRadius', 'rad-val');
+
+  var addBtn = document.getElementById('add-btn');
+  if (addBtn) {
+    addBtn.addEventListener('click', function() {
+      for (var i = 0; i < 10; i++) boids.push(createBoid());
+      var countEl = document.getElementById('boid-count');
+      if (countEl) countEl.textContent = boids.length;
+    });
+  }
+
+  var resetBtn = document.getElementById('reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      initBoids(50);
+      var countEl = document.getElementById('boid-count');
+      if (countEl) countEl.textContent = boids.length;
+    });
+  }
+
+  // Click to add a boid
+  canvas.addEventListener('click', function(e) {
+    try {
+      var rect = canvas.getBoundingClientRect();
+      var scaleX = canvas.width / rect.width;
+      var scaleY = canvas.height / rect.height;
+      var x = (e.clientX - rect.left) * scaleX;
+      var y = (e.clientY - rect.top) * scaleY;
+      boids.push(createBoid(x, y));
+      var countEl = document.getElementById('boid-count');
+      if (countEl) countEl.textContent = boids.length;
+    } catch (e) {
+      showError('Click handler error: ' + e.message);
+    }
+  });
+
+  // Drag to scatter
+  var dragging = false;
+  canvas.addEventListener('mousedown', function() { dragging = true; });
+  canvas.addEventListener('mousemove', function(e) {
+    if (!dragging) return;
+    try {
+      var rect = canvas.getBoundingClientRect();
+      var scaleX = canvas.width / rect.width;
+      var scaleY = canvas.height / rect.height;
+      var x = (e.clientX - rect.left) * scaleX;
+      var y = (e.clientY - rect.top) * scaleY;
+      boids.push(createBoid(x, y));
+      var countEl = document.getElementById('boid-count');
+      if (countEl) countEl.textContent = boids.length;
+    } catch (e) {
+      showError('Drag handler error: ' + e.message);
+    }
+  });
+  canvas.addEventListener('mouseup',   function() { dragging = false; });
+  canvas.addEventListener('mouseleave', function() { dragging = false; });
+
+  // Initial count
+  var countEl = document.getElementById('boid-count');
+  if (countEl) countEl.textContent = boids.length;
+
+  console.log('🦅 Boids simulation ready.');
+})();
+</script>
+</body>
+</html>

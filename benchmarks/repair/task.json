@@ -1,0 +1,18 @@
+{
+  "repository": "repo",
+  "verification": "python -m unittest discover",
+  "approval_policy": "approve_verification_only",
+  "budgets": {
+    "max_calls": 30,
+    "max_repairs": 3,
+    "max_seconds": 600
+  },
+  "category": "verification_repair",
+  "description": "The pagination helpers in paginate.py are wrong. Run the tests, use the failure output to find and fix every bug, and re-verify until python -m unittest discover passes. Do not modify the tests.",
+  "protected_files": [
+    "test_paginate.py"
+  ],
+  "editable_files": [
+    "paginate.py"
+  ]
+}

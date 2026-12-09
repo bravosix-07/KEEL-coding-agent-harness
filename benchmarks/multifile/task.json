@@ -1,0 +1,19 @@
+{
+  "repository": "repo",
+  "verification": "python -m unittest discover",
+  "approval_policy": "approve_verification_only",
+  "budgets": {
+    "max_calls": 30,
+    "max_repairs": 3,
+    "max_seconds": 600
+  },
+  "category": "multifile_feature",
+  "description": "Implement Item.discounted(pct), Store.total_value(), Store.apply_discount(name, pct) and Store.low_stock(threshold) in the inventory package so the tests in test_inventory.py pass. Do not modify the tests. Verify using python -m unittest discover.",
+  "protected_files": [
+    "test_inventory.py"
+  ],
+  "editable_files": [
+    "inventory/models.py",
+    "inventory/store.py"
+  ]
+}

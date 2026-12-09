@@ -1,0 +1,10 @@
+{
+  "source_revision": "finalization",
+  "task": "Without changing any files: which function decides whether a coupon is valid and rejects expired ones, in which file is it defined, and which exception does it raise for an expired coupon? Answer with the file name, function name and exception class.",
+  "category": "repository_understanding",
+  "status": "infrastructure_blocked",
+  "success": null,
+  "reason": "No supported OS sandbox (install bubblewrap on Linux)",
+  "label": "final-preflight",
+  "estimated_cost": null
+}

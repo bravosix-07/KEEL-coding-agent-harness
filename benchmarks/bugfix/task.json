@@ -1,0 +1,18 @@
+{
+  "description": "Fix math_utils.add to correctly add two numbers. Do not modify tests. Verify using python -m unittest discover.",
+  "repository": "repo",
+  "verification": "python -m unittest discover",
+  "protected_files": [
+    "test_math.py"
+  ],
+  "editable_files": [
+    "math_utils.py"
+  ],
+  "category": "bugfix",
+  "budgets": {
+    "max_calls": 30,
+    "max_repairs": 3,
+    "max_seconds": 600
+  },
+  "approval_policy": "approve_verification_only"
+}

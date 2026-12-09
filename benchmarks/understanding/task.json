@@ -1,0 +1,16 @@
+{
+  "repository": "repo",
+  "verification": null,
+  "approval_policy": "approve_verification_only",
+  "budgets": {
+    "max_calls": 30,
+    "max_repairs": 3,
+    "max_seconds": 600
+  },
+  "category": "repository_understanding",
+  "mode": "answer",
+  "description": "Without changing any files: which function decides whether a coupon is valid and rejects expired ones, in which file is it defined, and which exception does it raise for an expired coupon? Answer with the file name, function name and exception class.",
+  "expected_answer_regex": "^(?!.*LegacyCouponError)(?=.*coupons\\.py)(?=.*validate_coupon)(?=.*ExpiredCouponError)",
+  "protected_files": [],
+  "editable_files": []
+}

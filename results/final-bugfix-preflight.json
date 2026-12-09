@@ -1,0 +1,10 @@
+{
+  "source_revision": "finalization",
+  "task": "Fix math_utils.add to correctly add two numbers. Do not modify tests. Verify using python -m unittest discover.",
+  "category": "bugfix",
+  "status": "infrastructure_blocked",
+  "success": null,
+  "reason": "No supported OS sandbox (install bubblewrap on Linux)",
+  "label": "final-preflight",
+  "estimated_cost": null
+}

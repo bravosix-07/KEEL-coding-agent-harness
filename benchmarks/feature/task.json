@@ -1,0 +1,18 @@
+{
+  "description": "Implement slugify: lowercase, remove punctuation, collapse whitespace to single hyphens, trim edges.",
+  "repository": "repo",
+  "verification": "python -m unittest discover -v",
+  "protected_files": [
+    "test_strings.py"
+  ],
+  "editable_files": [
+    "strings.py"
+  ],
+  "category": "feature",
+  "budgets": {
+    "max_calls": 30,
+    "max_repairs": 3,
+    "max_seconds": 600
+  },
+  "approval_policy": "approve_verification_only"
+}

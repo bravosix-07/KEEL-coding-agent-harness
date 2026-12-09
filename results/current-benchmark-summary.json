@@ -1,0 +1,21 @@
+{
+  "runs": 8,
+  "infrastructure_blocked": 8,
+  "scored_runs": 0,
+  "success_rate": null,
+  "success_rate_denominator": "scored runs (excludes infrastructure_blocked)",
+  "mean_duration": null,
+  "mean_llm_calls": null,
+  "mean_tool_calls": null,
+  "mean_repair_iterations": null,
+  "mean_tokens": null,
+  "mean_cached_tokens": null,
+  "mean_model_latency": null,
+  "mean_permission_denials": null,
+  "cache_hit_ratio": null,
+  "self_verified_but_independent_failed": 0,
+  "failure_categories": {},
+  "outcomes": {},
+  "estimated_cost_usd": null,
+  "cost_note": "Configured USD per million tokens; no cache discounts; null when usage or rates are missing."
+}

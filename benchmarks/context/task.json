@@ -1,0 +1,41 @@
+{
+  "repository": "repo",
+  "verification": "python -m unittest discover",
+  "approval_policy": "approve_verification_only",
+  "budgets": {
+    "max_calls": 30,
+    "max_repairs": 3,
+    "max_seconds": 600
+  },
+  "category": "context_intensive",
+  "description": "The processing pipeline in registry.py returns the wrong total and test_pipeline.py fails. Find the faulty stage somewhere in the plugins package and fix it. Do not modify the tests or registry.py. Verify using python -m unittest discover.",
+  "protected_files": [
+    "test_pipeline.py"
+  ],
+  "editable_files": [
+    "plugins/plugin_01.py",
+    "plugins/plugin_02.py",
+    "plugins/plugin_03.py",
+    "plugins/plugin_04.py",
+    "plugins/plugin_05.py",
+    "plugins/plugin_06.py",
+    "plugins/plugin_07.py",
+    "plugins/plugin_08.py",
+    "plugins/plugin_09.py",
+    "plugins/plugin_10.py",
+    "plugins/plugin_11.py",
+    "plugins/plugin_12.py",
+    "plugins/plugin_13.py",
+    "plugins/plugin_14.py",
+    "plugins/plugin_15.py",
+    "plugins/plugin_16.py",
+    "plugins/plugin_17.py",
+    "plugins/plugin_18.py",
+    "plugins/plugin_19.py",
+    "plugins/plugin_20.py",
+    "plugins/plugin_21.py",
+    "plugins/plugin_22.py",
+    "plugins/plugin_23.py",
+    "plugins/plugin_24.py"
+  ]
+}
