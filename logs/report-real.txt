@@ -1,0 +1,32 @@
+{
+  "runs": 24,
+  "infrastructure_blocked": 0,
+  "scored_runs": 24,
+  "success_rate": 0.9583333333333334,
+  "success_rate_denominator": "scored runs (excludes infrastructure_blocked)",
+  "mean_duration": 45.62325,
+  "mean_llm_calls": 15.041666666666666,
+  "mean_tool_calls": 15.291666666666666,
+  "mean_repair_iterations": 0,
+  "mean_tokens": 55458.75,
+  "mean_cached_tokens": 41546.666666666664,
+  "mean_model_latency": 33.373958333333334,
+  "mean_permission_denials": 6.5,
+  "cache_hit_ratio": 0.7848088114686358,
+  "self_verified_but_independent_failed": 0,
+  "failure_categories": {
+    "USER_DENIED": 155,
+    "TOOL_ERROR": 3,
+    "UNAVAILABLE_RUNNER": 3,
+    "POLICY_DENIED": 1
+  },
+  "outcomes": {
+    "verified": 2,
+    "unverified": 15,
+    "budget_exhausted": 2,
+    "blocked": 2,
+    "no_changes": 3
+  },
+  "estimated_cost_usd": 0.725989,
+  "cost_note": "Configured USD per million tokens; no cache discounts; null when usage or rates are missing."
+}

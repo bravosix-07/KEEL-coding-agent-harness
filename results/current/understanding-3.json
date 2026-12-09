@@ -1,0 +1,486 @@
+{
+  "source_revision": "finalization",
+  "task": "Without changing any files: which function decides whether a coupon is valid and rejects expired ones, in which file is it defined, and which exception does it raise for an expired coupon? Answer with the file name, function name and exception class.",
+  "category": "repository_understanding",
+  "label": "baseline",
+  "status": "passed",
+  "config": {
+    "max_calls": 30,
+    "max_repairs": 3,
+    "max_tool_calls": 200,
+    "max_seconds": 600,
+    "cap": null,
+    "no_subagent": false,
+    "dynamic_prefix": false,
+    "approval_policy": "approve_verification_only",
+    "verification": null
+  },
+  "agent_exit": 0,
+  "agent_timed_out": false,
+  "out_of_scope_changes": null,
+  "self_verified_but_independent_failed": false,
+  "duration": 21.9,
+  "estimated_cost": null,
+  "human_intervention": 0,
+  "success": true,
+  "scoring_mode": "answer",
+  "verification_exit": null,
+  "verification_output": "Here are the findings:\n\n- **File:** `shop/coupons.py`\n- **Function:** `validate_coupon`\n- **Exception class:** `ExpiredCouponError` (defined in `shop/errors.py`)\n\nThe function looks up a coupon code in the `ACTIVE` dict, and if the code's expiry date precedes `today`, it raises `ExpiredCouponError(code)`. If the code is not found at all, it returns `False` instead.",
+  "llm_calls": 6,
+  "tool_calls": 1,
+  "repair_iterations": 0,
+  "tokens": 8546,
+  "cached_tokens": 3584,
+  "model_latency": 11.524,
+  "permission_denials": 0,
+  "failure_categories": {},
+  "self_verified": false,
+  "agent_outcome": "no_changes",
+  "infra_failures": [],
+  "events": [
+    {
+      "ts": 1796856025.964417,
+      "event": "TaskStarted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "CREATED",
+      "elapsed": 0.0,
+      "description": "Without changing any files: which function decides whether a coupon is valid and rejects expired ones, in which file is it defined, and which exception does it raise for an expired coupon? Answer with the file name, function name and exception class."
+    },
+    {
+      "ts": 1796856025.9647908,
+      "event": "TaskStateChanged",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "PLANNING",
+      "elapsed": 0.0
+    },
+    {
+      "ts": 1796856032.8042567,
+      "event": "LLMCallStarted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "PLANNING",
+      "elapsed": 6.84,
+      "model": "deepseek/deepseek-v4-flash",
+      "call_id": "llm-1",
+      "pairing_errors": null,
+      "est_tokens": 1616,
+      "components": {
+        "system": 523,
+        "history": 70,
+        "tool_observations": 0,
+        "dynamic": 39,
+        "tool_schemas": 972,
+        "overhead": 12
+      },
+      "window": 128000,
+      "reserve_output": 4096,
+      "available": 123904,
+      "prefix": {
+        "prefix_messages": 0,
+        "prefix_chars": 0,
+        "prefix_fraction": 0.0,
+        "first_in_stream": true,
+        "prefix_fingerprint": null,
+        "total_chars": 2533
+      }
+    },
+    {
+      "ts": 1796856035.1493943,
+      "event": "LLMCallCompleted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "PLANNING",
+      "elapsed": 9.185,
+      "call_id": "llm-1",
+      "usage": {
+        "prompt_tokens": 1714,
+        "completion_tokens": 166,
+        "reasoning_tokens": 19,
+        "cached_tokens": 256
+      },
+      "latency": 2.345,
+      "est_tokens": 1616
+    },
+    {
+      "ts": 1796856035.15363,
+      "event": "TaskStateChanged",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 9.189
+    },
+    {
+      "ts": 1796856035.1536953,
+      "event": "ToolStarted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 9.189,
+      "tool": "task",
+      "tool_call_id": "call_77364f8227674572b39b78e2",
+      "llm_call_id": "llm-1"
+    },
+    {
+      "ts": 1796856035.153759,
+      "event": "PermissionDecision",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 9.189,
+      "tool": "task",
+      "action": "allow",
+      "reason": "",
+      "caller": "agent"
+    },
+    {
+      "ts": 1796856035.1550014,
+      "event": "LLMCallStarted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 9.191,
+      "model": "deepseek/deepseek-v4-flash",
+      "call_id": "llm-2",
+      "pairing_errors": null,
+      "est_tokens": 642,
+      "components": {
+        "system": 332,
+        "history": 111,
+        "tool_observations": 0,
+        "dynamic": 0,
+        "tool_schemas": 191,
+        "overhead": 8
+      },
+      "window": 128000,
+      "reserve_output": 4096,
+      "available": 123904,
+      "prefix": {
+        "prefix_messages": 0,
+        "prefix_chars": 0,
+        "prefix_fraction": 0.0,
+        "first_in_stream": true,
+        "prefix_fingerprint": null,
+        "total_chars": 1775
+      }
+    },
+    {
+      "ts": 1796856036.822067,
+      "event": "LLMCallCompleted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 10.858,
+      "call_id": "llm-2",
+      "usage": {
+        "prompt_tokens": 821,
+        "completion_tokens": 80,
+        "reasoning_tokens": 22,
+        "cached_tokens": 0
+      },
+      "latency": 1.667,
+      "est_tokens": 642
+    },
+    {
+      "ts": 1796856036.8235004,
+      "event": "PermissionDecision",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 10.859,
+      "tool": "list_files",
+      "action": "allow",
+      "reason": "",
+      "caller": "subagent"
+    },
+    {
+      "ts": 1796856036.8241415,
+      "event": "SubagentToolCall",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 10.86,
+      "tool": "list_files"
+    },
+    {
+      "ts": 1796856036.825945,
+      "event": "LLMCallStarted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 10.862,
+      "model": "deepseek/deepseek-v4-flash",
+      "call_id": "llm-3",
+      "pairing_errors": null,
+      "est_tokens": 804,
+      "components": {
+        "system": 332,
+        "history": 244,
+        "tool_observations": 21,
+        "dynamic": 0,
+        "tool_schemas": 191,
+        "overhead": 16
+      },
+      "window": 128000,
+      "reserve_output": 4096,
+      "available": 123904,
+      "prefix": {
+        "prefix_messages": 2,
+        "prefix_chars": 1775,
+        "prefix_fraction": 0.7421,
+        "first_in_stream": false,
+        "total_chars": 2392,
+        "prefix_fingerprint": "7c5a346dafce"
+      }
+    },
+    {
+      "ts": 1796856038.2406075,
+      "event": "LLMCallCompleted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 12.276,
+      "call_id": "llm-3",
+      "usage": {
+        "prompt_tokens": 914,
+        "completion_tokens": 68,
+        "reasoning_tokens": 8,
+        "cached_tokens": 768
+      },
+      "latency": 1.415,
+      "est_tokens": 804
+    },
+    {
+      "ts": 1796856038.2421494,
+      "event": "PermissionDecision",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 12.278,
+      "tool": "list_files",
+      "action": "allow",
+      "reason": "",
+      "caller": "subagent"
+    },
+    {
+      "ts": 1796856038.242258,
+      "event": "SubagentToolCall",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 12.278,
+      "tool": "list_files"
+    },
+    {
+      "ts": 1796856038.2446072,
+      "event": "LLMCallStarted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 12.28,
+      "model": "deepseek/deepseek-v4-flash",
+      "call_id": "llm-4",
+      "pairing_errors": null,
+      "est_tokens": 944,
+      "components": {
+        "system": 332,
+        "history": 343,
+        "tool_observations": 54,
+        "dynamic": 0,
+        "tool_schemas": 191,
+        "overhead": 24
+      },
+      "window": 128000,
+      "reserve_output": 4096,
+      "available": 123904,
+      "prefix": {
+        "prefix_messages": 4,
+        "prefix_chars": 2392,
+        "prefix_fraction": 0.8181,
+        "first_in_stream": false,
+        "total_chars": 2924,
+        "prefix_fingerprint": "17d8f97b2a46"
+      }
+    },
+    {
+      "ts": 1796856040.2430484,
+      "event": "LLMCallCompleted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 14.279,
+      "call_id": "llm-4",
+      "usage": {
+        "prompt_tokens": 1010,
+        "completion_tokens": 139,
+        "reasoning_tokens": 26,
+        "cached_tokens": 768
+      },
+      "latency": 1.998,
+      "est_tokens": 944
+    },
+    {
+      "ts": 1796856040.2447467,
+      "event": "PermissionDecision",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 14.28,
+      "tool": "read_file",
+      "action": "allow",
+      "reason": "",
+      "caller": "subagent"
+    },
+    {
+      "ts": 1796856040.2448733,
+      "event": "SubagentToolCall",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 14.28,
+      "tool": "read_file"
+    },
+    {
+      "ts": 1796856040.2674673,
+      "event": "PermissionDecision",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 14.303,
+      "tool": "read_file",
+      "action": "allow",
+      "reason": "",
+      "caller": "subagent"
+    },
+    {
+      "ts": 1796856040.2675664,
+      "event": "SubagentToolCall",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 14.303,
+      "tool": "read_file"
+    },
+    {
+      "ts": 1796856040.2694736,
+      "event": "LLMCallStarted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 14.305,
+      "model": "deepseek/deepseek-v4-flash",
+      "call_id": "llm-5",
+      "pairing_errors": null,
+      "est_tokens": 1344,
+      "components": {
+        "system": 332,
+        "history": 532,
+        "tool_observations": 253,
+        "dynamic": 0,
+        "tool_schemas": 191,
+        "overhead": 36
+      },
+      "window": 128000,
+      "reserve_output": 4096,
+      "available": 123904,
+      "prefix": {
+        "prefix_messages": 6,
+        "prefix_chars": 2924,
+        "prefix_fraction": 0.6524,
+        "first_in_stream": false,
+        "total_chars": 4482,
+        "prefix_fingerprint": "0952e07cf55b"
+      }
+    },
+    {
+      "ts": 1796856042.5765033,
+      "event": "LLMCallCompleted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 16.612,
+      "call_id": "llm-5",
+      "usage": {
+        "prompt_tokens": 1314,
+        "completion_tokens": 162,
+        "reasoning_tokens": 14,
+        "cached_tokens": 768
+      },
+      "latency": 2.307,
+      "est_tokens": 1344
+    },
+    {
+      "ts": 1796856042.5771205,
+      "event": "ToolCompleted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 16.613,
+      "tool": "task",
+      "tool_call_id": "call_77364f8227674572b39b78e2",
+      "status": "ok",
+      "category": null,
+      "permission": "allow",
+      "duration": 7.423,
+      "result": "1. **File:** `/tmp/keel-benchmark-z88zblsk/agent/shop/coupons.py`\n2. **Function:** `validate_coupon` (line 4)\n3. **Exception class:** `ExpiredCouponError` (defined in `/tmp/keel-benchmark-z88zblsk/agent/shop/errors.py`, line 2)\n\nLogic: `validate_coupon` looks up `code` in the `ACTIVE` dict (line 11). If the code's expiry date is before `today`, it raises `ExpiredCouponError(code)`. If the code isn't in the dict at all, it returns `False`.",
+      "path": null
+    },
+    {
+      "ts": 1796856042.5859842,
+      "event": "LLMCallStarted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 16.622,
+      "model": "deepseek/deepseek-v4-flash",
+      "call_id": "llm-6",
+      "pairing_errors": null,
+      "est_tokens": 1986,
+      "components": {
+        "system": 523,
+        "history": 301,
+        "tool_observations": 131,
+        "dynamic": 39,
+        "tool_schemas": 972,
+        "overhead": 20
+      },
+      "window": 128000,
+      "reserve_output": 4096,
+      "available": 123904,
+      "prefix": {
+        "prefix_messages": 2,
+        "prefix_chars": 2376,
+        "prefix_fraction": 0.5962,
+        "first_in_stream": false,
+        "total_chars": 3985,
+        "prefix_fingerprint": "ded675e7cb49"
+      }
+    },
+    {
+      "ts": 1796856044.377705,
+      "event": "LLMCallCompleted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "EXPLORING",
+      "elapsed": 18.413,
+      "call_id": "llm-6",
+      "usage": {
+        "prompt_tokens": 2039,
+        "completion_tokens": 119,
+        "reasoning_tokens": 16,
+        "cached_tokens": 1024
+      },
+      "latency": 1.792,
+      "est_tokens": 1986
+    },
+    {
+      "ts": 1796856044.383494,
+      "event": "TaskStateChanged",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "COMPLETED",
+      "elapsed": 18.419
+    },
+    {
+      "ts": 1796856044.3837135,
+      "event": "TaskCompleted",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "COMPLETED",
+      "elapsed": 18.419,
+      "reason": "Model finished",
+      "outcome": "no_changes",
+      "counts": {
+        "TaskStarted": 1,
+        "TaskStateChanged": 3,
+        "LLMCallStarted": 6,
+        "LLMCallCompleted": 6,
+        "ToolStarted": 1,
+        "PermissionDecision": 5,
+        "SubagentToolCall": 4,
+        "ToolCompleted": 1
+      }
+    },
+    {
+      "ts": 1796856044.384943,
+      "event": "WorkspaceDiff",
+      "task_id": "9c7d59ee779446bab5b45314a8cd7c29",
+      "state": "COMPLETED",
+      "elapsed": 18.421,
+      "files": []
+    }
+  ]
+}
